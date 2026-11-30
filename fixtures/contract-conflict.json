@@ -1,0 +1,15 @@
+{
+  "at": 10,
+  "contract": {
+    "id": "req-2",
+    "tenant": "alpha",
+    "key": "pay-order-1",
+    "body": {
+      "order": "o1",
+      "amount": 999
+    },
+    "effect_class": "idempotent_write",
+    "deadline": 80,
+    "revision": 1
+  }
+}

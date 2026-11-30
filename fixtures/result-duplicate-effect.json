@@ -1,0 +1,13 @@
+{
+  "receipt": {
+    "id": "rcpt-1",
+    "contract_id": "req-1",
+    "ticket_id": "t-1",
+    "effect_id": "effect-duplicate",
+    "status": "committed",
+    "response": {
+      "state": "paid-twice"
+    },
+    "received_at": 40
+  }
+}

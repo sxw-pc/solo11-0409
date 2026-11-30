@@ -1,0 +1,9 @@
+{
+  "window": {
+    "id": "window-1",
+    "tenant": "alpha",
+    "opens_at": 0,
+    "closes_at": 100,
+    "capacity": 1
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "contract": {
+    "at": 10,
+    "contract": {
+      "id": "req-1",
+      "tenant": "alpha",
+      "key": "pay-order-1",
+      "body": {
+        "order": "o1",
+        "amount": 100
+      },
+      "effect_class": "idempotent_write",
+      "deadline": 80,
+      "revision": 1
+    }
+  },
+  "window": {
+    "window": {
+      "id": "window-1",
+      "tenant": "alpha",
+      "opens_at": 0,
+      "closes_at": 100,
+      "capacity": 2
+    }
+  },
+  "tickets": [
+    {
+      "ticket": {
+        "id": "t-1",
+        "contract_id": "req-1",
+        "window_id": "window-1",
+        "attempt_no": 1,
+        "issued_at": 10,
+        "deadline": 80,
+        "first_issued_at": 10,
+        "first_attempt_pending": true,
+        "hedge_after": 20
+      }
+    },
+    {
+      "ticket": {
+        "id": "t-2",
+        "contract_id": "req-1",
+        "window_id": "window-1",
+        "attempt_no": 2,
+        "issued_at": 35,
+        "deadline": 80,
+        "first_issued_at": 10,
+        "first_attempt_pending": true,
+        "hedge_after": 20
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "receipt": {
+        "id": "rcpt-1",
+        "contract_id": "req-1",
+        "ticket_id": "t-1",
+        "effect_id": "effect-1",
+        "status": "accepted",
+        "response": {
+          "state": "accepted"
+        },
+        "received_at": 40
+      }
+    },
+    {
+      "receipt": {
+        "id": "rcpt-2",
+        "contract_id": "req-1",
+        "ticket_id": "t-2",
+        "effect_id": "effect-1",
+        "status": "committed",
+        "response": {
+          "state": "paid",
+          "amount": 100
+        },
+        "received_at": 50
+      }
+    }
+  ]
+}
