@@ -2,3 +2,11 @@
 __pycache__/
 .pytest_cache/
 *.egg-info/
+.venv/
+venv/
+node_modules/
+*.pyc
+.coverage
+.benchmarks/
+.env
+dist/
