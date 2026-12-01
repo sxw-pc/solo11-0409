@@ -1,4 +1,5 @@
 from .store import event
+from . import receiver as recv_mod
 def window(db,f):
  w=f['window'];old=db.execute('SELECT * FROM budget_windows WHERE id=?',(w['id'],)).fetchone()
  if old:
@@ -33,13 +34,16 @@ def ticket(db,f):
  result={'id':t['id'],'state':verdict,'reasons':reasons,'deadline':deadline}
  event(db,'ticket',t['id'],f,verdict,result)
  return result
-def cancel(db,ticket_id,at):
+def cancel(db,ticket_id,at,client_db=None):
  t=db.execute('SELECT * FROM attempt_tickets WHERE id=?',(ticket_id,)).fetchone()
  if not t:raise ValueError('unknown ticket')
- if t['state']=='cancelled':return {'id':ticket_id,'state':'cancelled','idempotent':True}
+ if t['state']=='cancelled':
+  if client_db is not None:recv_mod.ticket_cancelled(client_db,{'at':at,'ticket':{'contract_id':t['contract_id'],'ticket_id':ticket_id}})
+  return {'id':ticket_id,'state':'cancelled','idempotent':True}
  if t['state']=='completed':return {'id':ticket_id,'state':'completed','reason':'already-completed'}
  db.execute("UPDATE attempt_tickets SET state='cancelled' WHERE id=?",(ticket_id,))
  db.execute('UPDATE budget_windows SET used=used-1 WHERE id=?',(t['window_id'],))
+ if client_db is not None:recv_mod.ticket_cancelled(client_db,{'at':at,'ticket':{'contract_id':t['contract_id'],'ticket_id':ticket_id}})
  result={'id':ticket_id,'state':'cancelled','at':at}
  event(db,'ticket-cancel',ticket_id,result,'cancelled',result)
  return result
